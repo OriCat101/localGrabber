@@ -5,8 +5,6 @@ Dont use this, you dont want to use this. this is pure slop I made for a one-off
 
 Crawls a website into a local mirror and a CSV summary.
 
-For the configured site (`leu-partner.com`) it:
-
 1. Seeds URLs from the site's XML sitemap index (and every sub-sitemap).
 2. Crawls concurrently, also following internal links on the same host.
 3. Saves each page's **raw HTML** under `./output/<url-path>/index.html`.
@@ -17,17 +15,9 @@ For the configured site (`leu-partner.com`) it:
 
 ## Usage
 
-With Nix + direnv:
 
 ```sh
-direnv allow      # or: nix develop
-cargo run --release
-```
-
-Without direnv:
-
-```sh
-nix develop -c cargo run --release
+nix run "github:OriCat101/localGrabber"#default -- [URL]
 ```
 
 Outputs:
@@ -44,6 +34,4 @@ sitemap, the link-following crawl still discovers pages from the homepage.
 
 ## Notes
 
-- `robots.txt` for the default site allows full crawling. A descriptive
-  `User-Agent` is sent.
-- TLS uses `rustls`, so the Nix dev shell needs no system OpenSSL.
+there is also the convert output to convert the site to docx
