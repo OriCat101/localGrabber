@@ -1,0 +1,23 @@
+[package]
+name = "local-grabber"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "local-grabber"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip"] }
+scraper = "0.20"
+ego-tree = "0.6"
+url = "2"
+quick-xml = "0.36"
+csv = "1"
+futures = "0.3"
+anyhow = "1"
+indicatif = "0.17"
+
+[profile.release]
+opt-level = 3
